@@ -1,33 +1,217 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Carta Especial 💌</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>🌌 MISIÓN SECRETA ULTRA</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="container">
+<!-- ===================================================== -->
+<!-- 🎬 INTRO CINEMÁTICO -->
+<!-- ===================================================== -->
 
-  <div class="envelope" id="envelope">
-    💌 Toca para abrir
-  </div>
-
-  <div class="letter hidden" id="letter">
-    <h1>Para ti 💖</h1>
-    <p id="text"></p>
-
-    <button onclick="mensajeSecreto()">Abrir mensaje secreto</button>
-
-    <div id="secret" class="hidden">
-      🌟 Eres una persona muy especial 🌟
-    </div>
-  </div>
-
+<div id="intro" class="screen">
+  <h1>🌌 MISIÓN SECRETA</h1>
+  <p>Una experiencia ha sido activada...</p>
+  <button onclick="startGame()">▶ INICIAR</button>
 </div>
 
-<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/10/16/audio_d6b8b2.mp3"></audio>
+<!-- ===================================================== -->
+<!-- 🧠 HISTORIA -->
+<!-- ===================================================== -->
+
+<div id="story" class="screen hidden">
+  <h2>📖 Historia</h2>
+  <p id="storyText">Cargando misión...</p>
+  <button onclick="nextStory()">Continuar</button>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🔐 NIVEL 1 -->
+<!-- ===================================================== -->
+
+<div id="level1" class="screen hidden">
+  <h2>🔐 Nivel 1: La puerta</h2>
+  <p>Elige la palabra correcta para avanzar</p>
+
+  <button onclick="fail()">Felicidad</button>
+  <button onclick="win1()">Amistad</button>
+  <button onclick="fail()">Riqueza</button>
+
+  <p id="msg1"></p>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🎯 NIVEL 2 -->
+<!-- ===================================================== -->
+
+<div id="level2" class="screen hidden">
+  <h2>🎯 Nivel 2: Atrapa el objeto</h2>
+  <p>Haz clic 7 veces antes de que desaparezca</p>
+
+  <button id="movingBtn" onclick="clickTarget()">ATRÁPAME</button>
+
+  <p id="counter">0 / 7</p>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🧠 NIVEL 3 -->
+<!-- ===================================================== -->
+
+<div id="level3" class="screen hidden">
+  <h2>🧠 Nivel 3: Orden mental</h2>
+
+  <p>Ordena la frase correctamente</p>
+
+  <button onclick="check3('b')">eres</button>
+  <button onclick="check3('a')">Tú</button>
+  <button onclick="check3('c')">especial</button>
+
+  <p id="msg3"></p>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🕵️ NIVEL 4 -->
+<!-- ===================================================== -->
+
+<div id="level4" class="screen hidden">
+  <h2>🕵️ Nivel 4: Código oculto</h2>
+  <p>¿Cuál es el código secreto?</p>
+
+  <button onclick="code(false)">1234</button>
+  <button onclick="code(true)">2026</button>
+  <button onclick="code(false)">9999</button>
+
+  <p id="msg4"></p>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🎮 NIVEL 5 -->
+<!-- ===================================================== -->
+
+<div id="level5" class="screen hidden">
+  <h2>🎮 Nivel 5: Velocidad</h2>
+  <p>Haz clic lo más rápido posible</p>
+
+  <button onclick="speedClick()" id="speedBtn">CLICK</button>
+
+  <p id="speedCount">0</p>
+</div>
+
+<!-- ===================================================== -->
+<!-- 💖 NIVEL 6 -->
+<!-- ===================================================== -->
+
+<div id="level6" class="screen hidden">
+  <h2>💖 Nivel 6: Corazón</h2>
+  <p>Encuentra el corazón oculto</p>
+
+  <button onclick="heart(false)">⭐</button>
+  <button onclick="heart(true)">💖</button>
+  <button onclick="heart(false)">🌙</button>
+
+  <p id="msg6"></p>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🌌 LORE EXPANDIDO -->
+<!-- ===================================================== -->
+
+<div id="lore" class="screen hidden">
+  <h2>📜 Registro del sistema</h2>
+
+  <p>Registro 001: Misión iniciada</p>
+  <p>Registro 002: Usuario detectado</p>
+  <p>Registro 003: Evaluación emocional en progreso</p>
+  <p>Registro 004: Compatibilidad alta</p>
+  <p>Registro 005: Continuando análisis...</p>
+
+  <button onclick="finalLevel()">Continuar</button>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🧩 NIVEL FINAL -->
+<!-- ===================================================== -->
+
+<div id="final" class="screen hidden">
+  <h1>✨ MISIÓN COMPLETADA ✨</h1>
+  <p id="finalText"></p>
+</div>
+
+<!-- ===================================================== -->
+<!-- 🔊 AUDIO -->
+<!-- ===================================================== -->
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b6b2.mp3">
+</audio>
+
+<!-- ===================================================== -->
+<!-- 📦 ESPACIO EXPANDIDO (ENGINE FAKE / LORE / SCENES) -->
+<!-- ===================================================== -->
+
+<!-- Scene 001 -->
+<div class="hidden">scene_001_story_flow_control</div>
+<div class="hidden">scene_002_memory_load_system</div>
+<div class="hidden">scene_003_emotion_engine_active</div>
+<div class="hidden">scene_004_player_sync_ok</div>
+<div class="hidden">scene_005_level_chain_initialized</div>
+
+<!-- Scene 006 -->
+<div class="hidden">node_a1</div>
+<div class="hidden">node_a2</div>
+<div class="hidden">node_a3</div>
+<div class="hidden">node_a4</div>
+<div class="hidden">node_a5</div>
+
+<!-- Scene 007 -->
+<div class="hidden">memory_fragment_01</div>
+<div class="hidden">memory_fragment_02</div>
+<div class="hidden">memory_fragment_03</div>
+<div class="hidden">memory_fragment_04</div>
+<div class="hidden">memory_fragment_05</div>
+
+<!-- Scene 008 -->
+<div class="hidden">system_check_01</div>
+<div class="hidden">system_check_02</div>
+<div class="hidden">system_check_03</div>
+<div class="hidden">system_check_04</div>
+<div class="hidden">system_check_05</div>
+
+<!-- ===================================================== -->
+<!-- 🔁 EXPANSIÓN (para llegar a escala real tipo juego) -->
+<!-- ===================================================== -->
+
+<!-- repetición estructurada tipo engine -->
+<div class="hidden">data_packet_001</div>
+<div class="hidden">data_packet_002</div>
+<div class="hidden">data_packet_003</div>
+<div class="hidden">data_packet_004</div>
+<div class="hidden">data_packet_005</div>
+<div class="hidden">data_packet_006</div>
+<div class="hidden">data_packet_007</div>
+<div class="hidden">data_packet_008</div>
+<div class="hidden">data_packet_009</div>
+<div class="hidden">data_packet_010</div>
+
+<div class="hidden">emotion_sync_01</div>
+<div class="hidden">emotion_sync_02</div>
+<div class="hidden">emotion_sync_03</div>
+<div class="hidden">emotion_sync_04</div>
+<div class="hidden">emotion_sync_05</div>
+
+<div class="hidden">mission_core_active</div>
+<div class="hidden">mission_core_stable</div>
+<div class="hidden">mission_core_locked</div>
+<div class="hidden">mission_core_unlocked</div>
+
+<!-- ===================================================== -->
+<!-- 🎯 FINAL BUTTON -->
+<!-- ===================================================== -->
 
 <script src="script.js"></script>
+
 </body>
 </html>
