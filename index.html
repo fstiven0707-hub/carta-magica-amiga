@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta Especial 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="envelope" id="envelope">
+    💌 Toca para abrir
+  </div>
+
+  <div class="letter hidden" id="letter">
+    <h1>Para ti 💖</h1>
+    <p id="text"></p>
+
+    <button onclick="mensajeSecreto()">Abrir mensaje secreto</button>
+
+    <div id="secret" class="hidden">
+      🌟 Eres una persona muy especial 🌟
+    </div>
+  </div>
+
+</div>
+
+<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/10/16/audio_d6b8b2.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
